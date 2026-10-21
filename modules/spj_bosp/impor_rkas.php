@@ -134,9 +134,36 @@ require __DIR__ . '/../../includes/header.php';
 <div class="page-header"><div><h1>Impor Anggaran Tahunan</h1><p class="rkas-muted">Impor CSV atau PDF RKAS berbasis teks · pratinjau sebelum penyimpanan · versi aktif yang dipakai rencana tidak ditimpa sembarangan.</p></div></div>
 <?php foreach($errors as $e): ?><div class="rkas-alert"><?= h($e) ?></div><?php endforeach; ?>
 <?php if($ok): ?><div class="rkas-ok"><?= h($ok) ?></div><?php endif; ?>
-<div class="rkas-panel"><h2 style="margin-top:0">1. Pilih file RKAS</h2>
-<p class="rkas-muted">Untuk CSV, gunakan header <code>kode_kegiatan,kode_rekening,uraian,jenis_belanja,pagu</code> (kolom wajib: <code>uraian</code> dan <code>pagu</code>). PDF RKAS berbasis teks dibaca dari rincian bernomor agar subtotal tidak dihitung ganda. PDF hasil scan/gambar belum didukung. Maksimal 10 MB dan 5.000 kegiatan.</p>
-<p><a class="rkas-btn" style="background:#64748b" href="<?= h($basePath) ?>/templates/template_import_rkas.csv" download>Unduh template CSV kosong</a></p>
+<div class="rkas-panel">
+<h2 style="margin-top:0">1. Pilih file RKAS</h2>
+
+<details style="margin-bottom:14px;border:1px solid var(--border,#e5e7eb);border-radius:10px;overflow:hidden">
+  <summary style="padding:12px 16px;cursor:pointer;font-weight:600;background:var(--surface,#f8fafc);user-select:none">
+    &#128203; Panduan format file CSV &amp; PDF
+  </summary>
+  <div style="padding:14px 16px;font-size:13px">
+    <p style="margin-top:0"><strong>Format CSV</strong> &mdash; pisahkan kolom dengan koma <code>,</code>, enkoding UTF-8.</p>
+    <table class="rkas-table" style="min-width:0;margin-bottom:12px">
+      <thead><tr><th>Kolom</th><th>Wajib</th><th>Contoh nilai</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td><code>kode_kegiatan</code></td><td style="text-align:center">&mdash;</td><td>1.01.01.01</td><td>Kode program/kegiatan ARKAS</td></tr>
+        <tr><td><code>kode_rekening</code></td><td style="text-align:center">&mdash;</td><td>5.1.02.01.01.0001</td><td>Kode akun belanja</td></tr>
+        <tr><td><code>uraian</code></td><td style="text-align:center;color:#dc2626"><strong>&#10003;</strong></td><td>Belanja ATK - Kertas HVS</td><td>Nama kegiatan, maks 500 karakter</td></tr>
+        <tr><td><code>jenis_belanja</code></td><td style="text-align:center">&mdash;</td><td>OPERASI</td><td>OPERASI, MODAL, atau LAINNYA (default: OPERASI)</td></tr>
+        <tr><td><code>pagu</code></td><td style="text-align:center;color:#dc2626"><strong>&#10003;</strong></td><td>500000</td><td>Jumlah anggaran Rupiah (angka positif)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Format PDF</strong> &mdash; PDF berbasis teks (bukan hasil scan). Server membaca baris rincian bernomor sehingga subtotal tidak dihitung ganda. Maks 10 MB dan 5.000 kegiatan.</p>
+    <div style="background:#fefce8;border:1px solid #fde047;border-radius:8px;padding:10px 12px">
+      &#9888; Jika PDF berasal dari scan/printer (gambar), angka tidak dapat terbaca. Gunakan fitur <em>Ekspor/Cetak ke PDF berbasis teks</em> dari aplikasi ARKAS, atau ekspor langsung sebagai <strong>CSV</strong>.
+    </div>
+  </div>
+</details>
+
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+  <a class="rkas-btn" style="background:#475569;font-size:13px" href="<?= h($basePath) ?>/templates/template_import_rkas.csv" download>&#11015; Template CSV BOSP Reguler</a>
+  <a class="rkas-btn" style="background:#475569;font-size:13px" href="<?= h($basePath) ?>/templates/template_import_rkas_kinerja.csv" download>&#11015; Template CSV BOS Kinerja</a>
+</div>
 <form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="<?= h($_SESSION['spj_csrf']) ?>"><input type="hidden" name="action" value="preview">
 <div class="rkas-grid"><div class="rkas-field"><label>Tahun anggaran</label><input type="number" name="tahun" min="2000" max="2100" value="<?= h($preview['year']??date('Y')) ?>" required></div>
 <div class="rkas-field"><label>Sumber dana</label><select name="sumber"><option value="BOSP" <?= (($preview['source']??'BOSP')==='BOSP')?'selected':'' ?>>BOSP Reguler</option><option value="BOS_KINERJA" <?= (($preview['source']??'')==='BOS_KINERJA')?'selected':'' ?>>BOS Kinerja</option></select></div>

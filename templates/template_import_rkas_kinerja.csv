@@ -1,0 +1,8 @@
+kode_kegiatan,kode_rekening,uraian,jenis_belanja,pagu
+2.01.01.01,5.1.02.01.01.0001,Belanja ATK - Kertas HVS A4 (BOS Kinerja),OPERASI,400000
+2.01.01.02,5.1.02.01.01.0002,Belanja Tinta Printer Warna (BOS Kinerja),OPERASI,250000
+2.01.02.01,5.1.02.02.01.0001,Belanja Langganan Daya dan Jasa (BOS Kinerja),OPERASI,900000
+2.02.01.01,5.1.02.01.03.0001,Pemeliharaan Peralatan Komputer (BOS Kinerja),OPERASI,1500000
+2.02.01.02,5.2.02.02.01.0001,Pengadaan Laptop (BOS Kinerja),MODAL,8000000
+2.03.01.01,5.1.02.01.01.0003,Belanja Bahan Pelatihan Guru (BOS Kinerja),OPERASI,2000000
+2.03.01.02,5.1.01.01.01.0001,Honorarium Narasumber Pelatihan (BOS Kinerja),OPERASI,1500000
