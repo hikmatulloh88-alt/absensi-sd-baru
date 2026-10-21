@@ -150,6 +150,51 @@ require __DIR__ . '/../../includes/header.php';
 <form method="post" style="margin-top:14px"><input type="hidden" name="csrf" value="<?= h($_SESSION['spj_csrf']) ?>"><input type="hidden" name="action" value="commit"><label style="display:block;margin-bottom:12px"><input type="checkbox" name="confirm" value="yes" required> Saya sudah memeriksa tahun, sumber dana, daftar kegiatan, dan total pagu.</label><button class="rkas-btn" type="submit">Konfirmasi &amp; simpan RKAS</button></form>
 <form method="post" style="margin-top:8px"><input type="hidden" name="csrf" value="<?= h($_SESSION['spj_csrf']) ?>"><input type="hidden" name="action" value="clear_preview"><button class="rkas-btn" style="background:#64748b" type="submit">Batalkan pratinjau</button></form></div>
 <?php endif; ?>
-<div class="rkas-panel"><h2 style="margin-top:0">Batas tahap ini</h2><p class="rkas-muted">PDF dibaca menggunakan utilitas <code>pdftotext</code> yang harus tersedia di server; PDF hasil scan/gambar memerlukan OCR dan belum didukung. CSV lama tetap tersedia. Belum ada rekonsiliasi BKU otomatis; periksa total dan daftar hasil pratinjau terhadap RKAS asli sebelum mengaktifkan impor.</p><a class="rkas-btn" href="<?= h($basePath) ?>/modules/spj_bosp/rencana_bulanan.php">Buka Rencana Bulanan</a></div>
+<?php
+    $pdftotextAvail = false;
+    if (function_exists('exec')) {
+        $candidates = [
+            'C:\\poppler\\bin\\pdftotext.exe',
+            'C:\\poppler-windows\\bin\\pdftotext.exe',
+            'C:\\Program Files\\poppler\\Library\\bin\\pdftotext.exe',
+            'C:\\Program Files\\poppler\\bin\\pdftotext.exe',
+            'C:\\tools\\poppler\\bin\\pdftotext.exe',
+            'C:\\xampp\\poppler\\bin\\pdftotext.exe',
+        ];
+        foreach ($candidates as $c) { if (is_file($c)) { $pdftotextAvail = true; break; } }
+        if (!$pdftotextAvail) {
+            // Cek PATH sistem
+            $chk = []; $rc = 1;
+            @exec('pdftotext -v 2>&1', $chk, $rc);
+            $out = implode(' ', $chk);
+            if ($rc === 0 || stripos($out, 'pdftotext') !== false) $pdftotextAvail = true;
+        }
+    }
+?>
+<div class="rkas-panel">
+  <h2 style="margin-top:0">Batas tahap ini</h2>
+  <p class="rkas-muted">
+    PDF dibaca menggunakan utilitas <code>pdftotext</code> (Poppler) — jika tersedia —
+    atau ekstraksi PHP bawaan sebagai fallback. PDF hasil scan/gambar memerlukan OCR dan belum didukung.
+    CSV tetap tersedia dan direkomendasikan untuk impor yang paling andal.
+    Belum ada rekonsiliasi BKU otomatis; periksa total dan daftar hasil pratinjau terhadap RKAS asli sebelum mengaktifkan impor.
+  </p>
+  <?php if (!$pdftotextAvail): ?>
+  <div class="rkas-alert" style="margin-bottom:12px">
+    <strong>⚠ pdftotext belum terdeteksi.</strong>
+    Impor PDF akan mencoba ekstraksi bawaan PHP (mungkin kurang akurat untuk format kompleks).
+    Untuk hasil terbaik, install <strong>Poppler for Windows</strong>:
+    <ol style="margin:8px 0 0 16px;font-size:13px">
+      <li>Unduh <a href="https://github.com/oschwartz10612/poppler-windows/releases" target="_blank" style="color:#1d4ed8">poppler-windows dari GitHub</a> (pilih zip Release terbaru).</li>
+      <li>Ekstrak ke <code>C:\poppler\</code> sehingga ada file <code>C:\poppler\bin\pdftotext.exe</code>.</li>
+      <li>Muat ulang halaman ini — status akan berubah menjadi aktif.</li>
+      <li>Atau: ekspor RKAS dari aplikasi ARKAS sebagai <strong>CSV</strong>, lalu gunakan impor CSV di atas.</li>
+    </ol>
+  </div>
+  <?php else: ?>
+  <div class="rkas-ok" style="margin-bottom:12px">✅ pdftotext terdeteksi — impor PDF siap digunakan.</div>
+  <?php endif; ?>
+  <a class="rkas-btn" href="<?= h($basePath) ?>/modules/spj_bosp/rencana_bulanan.php">Buka Rencana Bulanan</a>
+</div>
 </div></div>
 <?php require __DIR__ . '/../../includes/footer.php'; ?>

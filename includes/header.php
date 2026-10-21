@@ -81,7 +81,15 @@ function navActive(string $needle): string { global $uri; return str_contains($u
     </div>
 
     <a class="nav-link<?= navActive('/modules/laporan/') ?>" href="<?= h($basePath) ?>/modules/laporan/index.php"><span>▤</span>Laporan</a>
-    <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+    <div class="nav-group<?php echo navActive('/modules/arkas_import/') ? ' active' : '' ?>">
+  <button class="nav-group-toggle<?php echo navActive('/modules/arkas_import/') ? ' active' : '' ?>" type="button" aria-expanded="<?php echo str_contains($uri, '/modules/arkas_import/') ? 'true' : 'false' ?>" aria-controls="nav-arkas-import">
+    <span class="nav-icon">⬇️</span><span class="nav-label">Import ARKAS</span><span class="nav-chevron">⌄</span>
+  </button>
+  <div class="nav-submenu<?php echo str_contains($uri, '/modules/arkas_import/') ? ' expanded' : '' ?>" id="nav-arkas-import">
+    <a class="nav-sublink<?php echo navActive('/modules/arkas_import/') ? ' active' : '' ?>" href="<?= h($basePath) ?>/modules/arkas_import/index.php"><span class="nav-icon">📥</span>Import Data ARKAS</a>
+  </div>
+</div>
+<?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
 
     <div class="nav-group<?= (str_contains($uri, '/modules/spj_bosp/') || str_contains($uri, '/modules/spj_bos_kinerja/')) ? ' active' : '' ?>">
       <button class="nav-group-toggle<?= (str_contains($uri, '/modules/spj_bosp/') || str_contains($uri, '/modules/spj_bos_kinerja/')) ? ' active' : '' ?>" type="button" aria-expanded="<?= (str_contains($uri, '/modules/spj_bosp/') || str_contains($uri, '/modules/spj_bos_kinerja/')) ? 'true' : 'false' ?>" aria-controls="nav-spj">
