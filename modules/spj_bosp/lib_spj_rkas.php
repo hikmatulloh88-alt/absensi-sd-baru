@@ -31,14 +31,21 @@ function rkas_norm(string $s): string
  */
 function rkas_find_pdftotext(): string
 {
+    $configured = getenv('RKAS_PDFTOTEXT');
+    if (is_string($configured) && trim($configured) !== '' && is_file(trim($configured))) {
+        return trim($configured);
+    }
     $candidates = [
         'C:\\poppler\\bin\\pdftotext.exe',
+        'C:\\poppler\\Library\\bin\\pdftotext.exe',
         'C:\\poppler-windows\\bin\\pdftotext.exe',
         'C:\\Program Files\\poppler\\Library\\bin\\pdftotext.exe',
         'C:\\Program Files\\poppler\\bin\\pdftotext.exe',
         'C:\\Program Files (x86)\\poppler\\bin\\pdftotext.exe',
         'C:\\tools\\poppler\\bin\\pdftotext.exe',
+        'C:\\tools\\poppler\\Library\\bin\\pdftotext.exe',
         'C:\\xampp\\poppler\\bin\\pdftotext.exe',
+        'C:\\xampp\\tools\\poppler\\Library\\bin\\pdftotext.exe',
         'C:\\xampp\\tools\\pdftotext.exe',
     ];
     foreach ($candidates as $c) {
@@ -312,7 +319,6 @@ function rkas_pdf_to_csv(string $path, string $source): string
             $usedPdftotext = true;
         }
     }
-
     // --- Fallback: ekstraksi PHP murni (FlateDecode + content stream) ---
     if ($text === '') {
         $text = rkas_pdf_read_native($path);
